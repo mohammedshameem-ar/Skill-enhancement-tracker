@@ -1,0 +1,158 @@
+/* 🌈 Universal Dashboard Styling */
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #ede7f6);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* Container Layout */
+.git, .leet, .codechef, .hackerrank {
+  flex: 1 1 calc(50% - 40px); /* Two sections per row */
+  margin: 20px;
+  box-sizing: border-box;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 30px;
+  gap: 20px;
+}
+
+/* Section Styling */
+section {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  transition: all 0.3s ease;
+  height: 400px; /* consistent height for all sections */
+  overflow: hidden;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+section h2 {
+  font-size: 1.6rem;
+  color: #1a237e;
+  border-bottom: 2px solid #64b5f6;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+/* 🌐 GitHub Cards */
+.repo-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.repo-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.repo-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 🎯 LeetCode Stats */
+.leet-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.leet-grid div {
+  flex: 1 1 120px;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.leet-grid div:hover {
+  transform: scale(1.08);
+}
+
+/* 🧠 CodeChef & 🟢 HackerRank (same layout as Git & Leet) */
+.codechef-content, .hackerrank-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.codechef-card, .hackerrank-card {
+  flex: 1 1 150px;
+  background: #fafafa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.codechef-card:hover, .hackerrank-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* 🧩 Animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section, .repo-card, .leet-grid div, .codechef-card, .hackerrank-card {
+  animation: fadeInUp 0.6s ease-in-out;
+}
+
+/* Scrollbar styling (optional for better look) */
+.repo-list::-webkit-scrollbar,
+.codechef-content::-webkit-scrollbar,
+.hackerrank-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.repo-list::-webkit-scrollbar-thumb,
+.codechef-content::-webkit-scrollbar-thumb,
+.hackerrank-content::-webkit-scrollbar-thumb {
+  background: #64b5f6;
+  border-radius: 6px;
+}
+
+/* 📱 Responsive Layout */
+@media (max-width: 900px) {
+  .git, .leet, .codechef, .hackerrank {
+    flex: 1 1 100%; /* stack vertically on small screens */
+  }
+
+  section {
+    height: auto; /* allow flexible height on mobile */
+  }
+}
