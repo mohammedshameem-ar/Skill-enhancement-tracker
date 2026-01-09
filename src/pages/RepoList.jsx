@@ -16,6 +16,7 @@ useEffect(() => {
   })
     .then((res) => res.json())
     .then((data) => {
+      
       if (Array.isArray(data)) setRepos(data);
       setLoading(false);
     })
